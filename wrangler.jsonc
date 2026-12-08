@@ -1,0 +1,17 @@
+{
+  // Same Worker the custom domains are attached to — keep this name so jennisullivan.org stays connected.
+  "name": "raspy-cloud-7549",
+  "main": "worker.js",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Locked to Jenni's inbox: this Worker can't email anyone else, even if someone tampers with the form.
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "jennisulli8@gmail.com" }
+  ],
+  "observability": { "enabled": true }
+}
